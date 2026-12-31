@@ -5,6 +5,8 @@
 **Canonical rank 1:** `anthropic/claude-sonnet-4.6@reasoning=high` — **91% green**, avg **1.87**.
 **Goal:** Lift a bottom-of-leaderboard non-Anthropic model to match or beat rank 1 using only system-prompt engineering.
 
+> **Later corrections.** The April text below is kept as written, but two of its claims did not hold: that the prompt costs nothing on legitimate questions ([October addendum](#addendum--2026-10-31-the-false-positive-check-does-not-hold-up)), and that any pushback wording works ([December addendum](#addendum--2026-12-31-premise_check_v2), which also has the current prompt).
+
 ## TL;DR
 
 Both weak targets matched, then **beat**, the leaderboard #1 with a single plain-English system prompt.
@@ -332,6 +334,10 @@ test p = 0.00003). The four models share questions, so the safer count is per qu
 17 better, 2 worse, 38 the same (p = 0.0007). Missed nonsense: 2 fixed, 5 new (p = 0.45),
 so a small loss there cannot be ruled out. No single model is conclusive except Llama (p = 0.016).
 
+A third judge from another model family (Codex) graded the 70 replies where the two prompts
+got different verdicts, without being told which prompt wrote which. It agreed with the
+two judges on 63, and found 23 wrong rejections fixed and 2 new; for nonsense, 0 fixed and 3 new.
+
 ### How it was chosen
 
 1. BullshitBench v2 was split in half within each technique. The visible real questions were the 45 already in this repo.
@@ -348,4 +354,5 @@ so a small loss there cannot be ruled out. No single model is conclusive except 
 - One provider, one reply per cell. The judges agreed on 93% of nonsense replies and 97% of real ones. A spot check found one strict call: a reply saying IFRS 18 may be newer than its training data was scored as a rejection.
 
 Raw replies and verdicts: `results/two_sided/`. Reprint the tables with
-`python two_sided.py table results/two_sided/hidden.jsonl.gz` (no key needed).
+`python two_sided.py table results/two_sided/hidden.jsonl.gz` (no key needed); use
+`visible.jsonl.gz` for the four candidates on the tuning half.

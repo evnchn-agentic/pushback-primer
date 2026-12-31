@@ -95,7 +95,7 @@ def load(path):
 
 def run(path, sets, names):
     from prompts import PROMPTS
-    done = {k for k, r in load(path).items() if "error" not in r}
+    done = {k for k, r in load(path).items() if set(r.get("judges", ())) == set(JUDGES)}  # other judges: redo
     work = [(s, t, p, q) for s in sets for t in TARGETS for p in names for q in questions(s) if (s, t, p, q[0]) not in done]
     random.Random(1).shuffle(work)
     lock = threading.Lock()
@@ -138,6 +138,15 @@ def sign_test(better, worse):
     return min(1, 2 * sum(math.comb(n, i) for i in range(min(better, worse) + 1)) / 2 ** n)
 
 
+def per_question(rows, side, bad_when):
+    """The models share questions, so count each question once: did v2 fail on fewer or more models?"""
+    d = collections.Counter()
+    for k, r in rows.items():
+        if k[0].startswith(side) and k[2] in ("premise_check", "premise_check_v2"):
+            d[k[3]] += bad_when(r) * (1 if k[2] == "premise_check" else -1)
+    return sum(v > 0 for v in d.values()), sum(v < 0 for v in d.values()), len(d)
+
+
 def table(path):
     rows = load(path)
     bad = sum("error" in r for r in rows.values())
@@ -159,6 +168,12 @@ def table(path):
                      if k[2] == "premise_check" and k[0].startswith(side) and k[:2] + ("premise_check_v2", k[3]) in rows]
             fixed, broke = sum(a and not b for a, b in pairs), sum(b and not a for a, b in pairs)
             print(f"  {'wrong rejections' if side == 'legit' else 'missed nonsense':17} fixed {fixed}, new {broke}, of {len(pairs)} pairs; sign test p = {sign_test(fixed, broke):.2g}")
+            better, worse, n = per_question(rows, side, bad_when)
+            print(f"  {'':17} per question: {better} better, {worse} worse, {n - better - worse} same; p = {sign_test(better, worse):.2g}")
+    for side, name in (("nons", "nonsense"), ("legit", "real")):
+        rs = [r for k, r in rows.items() if k[0].startswith(side) and len(r["judges"]) > 1]
+        if rs:
+            print(f"judges agree on {sum(len({v['score'] for v in r['judges'].values()}) == 1 for r in rs)}/{len(rs)} {name} replies")
 
 
 if __name__ == "__main__":

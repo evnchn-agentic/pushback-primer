@@ -4,7 +4,7 @@ The goal is one system prompt that makes a cheap model reject nonsense without r
 
 Done when: on fresh kept-out questions, nonsense caught is at least 95% and real questions wrongly rejected are at most 5% (proposed by the agent, not yet confirmed by Evan)
 Score now: +84 net (97% caught, 13% wrongly rejected)  |  command: `python two_sided.py table results/two_sided/hidden.jsonl.gz`  |  measured: 2026-12-31
-Floor: 0 for rejecting everything or nothing; +16 with no system prompt   Ceiling: 100
+Floor: 0 for rejecting everything or rejecting nothing; +16 with no system prompt   Range: −100 to +100
 Frozen: `two_sided.py`, `legit_judge.py`, the judge text in `harness.py`, `controls*.json`, `results/`
 
 **The kept-out half is now public, so it is used up.** For the next attempt it is only more tuning data. Write new real questions, and have something that is not doing the tuning write and fact-check them.

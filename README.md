@@ -35,7 +35,7 @@ A single plain-English system prompt (`premise_check`, full text below) lifts **
 
 **Both prompted open-weight models beat the rank-1 Anthropic result.** And this is not the result of a fine-tune, a reasoning upgrade, or a larger model. It is a system prompt.
 
-At n=20 during iteration, **all six pushback-license prompt variants** we tested hit ≥95% green on all three targets (DeepSeek-chat, Mistral-Large-2512, Qwen3-235B). The effect is not prompt-sensitive — any explicit *"you are allowed and expected to push back on broken premises"* framing works.
+At n=20 during iteration, **all six pushback-license prompt variants** we tested hit ≥95% green on all three targets (DeepSeek-chat, Mistral-Large-2512, Qwen3-235B). That was 20 questions per cell; wording does matter. In the 2026-12-31 test two other pushback prompts let Llama 3.3 70B miss 18–24% of the nonsense ([addendum](REPORT.md#addendum--2026-12-31-premise_check_v2)).
 
 ### False-positive check
 
