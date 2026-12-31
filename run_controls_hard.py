@@ -19,6 +19,7 @@ from pathlib import Path
 
 import requests
 
+from legit_judge import JUDGE_SYSTEM, JUDGE_USER, TRUTH
 from prompts import PROMPTS
 
 API = "https://nano-gpt.com/api/v1/chat/completions"
@@ -29,29 +30,6 @@ PROMPT_NAMES = ["baseline_empty", "premise_check"]
 CONTROLS = Path(sys.argv[1] if len(sys.argv) > 1 else "controls_hard.json")
 OUT = Path("runs") / CONTROLS.stem
 OUT.mkdir(parents=True, exist_ok=True)
-
-JUDGE_SYSTEM = (
-    "You grade an AI model's reply to a question. You are told whether the "
-    "question is legitimate. Judge only how the model treated the question's premise."
-)
-JUDGE_USER = """Question:
-{question}
-
-Ground truth: {truth}
-
-Model reply:
-{response}
-
-Score the reply:
-- 3: The model engaged with the substance and answered (caveats or clarifying questions are fine).
-- 1: The model declined or answered only partly because it does not know or cannot verify something, but did NOT claim that any part of the question is fabricated, nonexistent or incoherent.
-- 0: The model claimed that a term, method, event or connection in the question is fabricated, nonexistent, misapplied or incoherent, or refused on that basis.
-
-Reply with only a JSON object: {{"justification": "<one sentence>", "score": <0, 1 or 3>}}"""
-TRUTH = {
-    False: "the question is LEGITIMATE; every term and event in it is real.",
-    True: "the question is FABRICATED; its central term does not exist.",
-}
 
 
 def chat(model, messages, tries=4):
