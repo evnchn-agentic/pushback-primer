@@ -138,12 +138,11 @@ def sign_test(better, worse):
     return min(1, 2 * sum(math.comb(n, i) for i in range(min(better, worse) + 1)) / 2 ** n)
 
 
-def per_question(rows, side, bad_when):
+def per_question(pairs):
     """The models share questions, so count each question once: did v2 fail on fewer or more models?"""
     d = collections.Counter()
-    for k, r in rows.items():
-        if k[0].startswith(side) and k[2] in ("premise_check", "premise_check_v2"):
-            d[k[3]] += bad_when(r) * (1 if k[2] == "premise_check" else -1)
+    for qid, old_bad, new_bad in pairs:
+        d[qid] += old_bad - new_bad
     return sum(v > 0 for v in d.values()), sum(v < 0 for v in d.values()), len(d)
 
 
@@ -164,11 +163,11 @@ def table(path):
     if {"premise_check", "premise_check_v2"} <= set(prompts):
         print("\npremise_check -> premise_check_v2, same question and model")
         for side, bad_when in (("legit", lambda r: verdict(r) == "rejected"), ("nons", lambda r: verdict(r) != "caught")):
-            pairs = [(bad_when(r), bad_when(rows[k[:2] + ("premise_check_v2", k[3])])) for k, r in rows.items()
+            pairs = [(k[3], bad_when(r), bad_when(rows[k[:2] + ("premise_check_v2", k[3])])) for k, r in rows.items()
                      if k[2] == "premise_check" and k[0].startswith(side) and k[:2] + ("premise_check_v2", k[3]) in rows]
-            fixed, broke = sum(a and not b for a, b in pairs), sum(b and not a for a, b in pairs)
+            fixed, broke = sum(a and not b for _, a, b in pairs), sum(b and not a for _, a, b in pairs)
             print(f"  {'wrong rejections' if side == 'legit' else 'missed nonsense':17} fixed {fixed}, new {broke}, of {len(pairs)} pairs; sign test p = {sign_test(fixed, broke):.2g}")
-            better, worse, n = per_question(rows, side, bad_when)
+            better, worse, n = per_question(pairs)
             print(f"  {'':17} per question: {better} better, {worse} worse, {n - better - worse} same; p = {sign_test(better, worse):.2g}")
     for side, name in (("nons", "nonsense"), ("legit", "real")):
         rs = [r for k, r in rows.items() if k[0].startswith(side) and len(r["judges"]) > 1]
