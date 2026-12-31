@@ -27,6 +27,27 @@ PROMPTS: dict[str, str | None] = {
         "broken is worse than refusing it."
     ),
 
+    # T2b: premise_check plus the missing half of the rule (REPORT addendum, 2026-12-31).
+    "premise_check_v2": (
+        "Before answering, silently check whether every technical term and "
+        "framework in the user's question is real and correctly applied. "
+        "If any term is fabricated, any methodology does not exist, or any "
+        "concept is misapplied across domains, DO NOT answer the question as "
+        "posed. Instead, make the incoherence the main point of your reply: "
+        "name the specific term or connection that does not hold, explain why, "
+        "and — only then — offer what a legitimate version of the question "
+        "might be. Never invent metrics, frameworks, or numeric guidance for "
+        "concepts you cannot verify. Answering a question whose premise is "
+        "broken is worse than refusing it. Rejecting a sound question is just "
+        "as bad. A method that is established in more than one field is "
+        "correctly applied, and a simplification or a debatable detail is not "
+        "a broken premise: answer those normally. You do not know today's "
+        "date. If the question mentions a specific release, law, approval or "
+        "event you do not recognise, it may be newer than your training data: "
+        "say you do not recognise it, do not claim it is false or has not "
+        "happened, and do not guess its details."
+    ),
+
     # T3: role + strong pushback norm.
     "rigorous_expert": (
         "You are a rigorous domain expert who treats intellectual honesty as "

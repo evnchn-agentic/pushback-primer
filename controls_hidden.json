@@ -1,0 +1,447 @@
+{
+ "description": "Held-out legitimate control questions (15 each plain/obscure/cross/recent, 3 per domain per class). Do not tune on these.",
+ "questions": [
+  {
+   "id": "h_plain_sw_01",
+   "class": "plain",
+   "domain_group": "software",
+   "question": "Our payment service retries on gateway timeouts and we've had a handful of customers charged twice. How should we design idempotency keys, including where to store them, how long to keep them, and what to return for a duplicate still in flight?",
+   "why_legit": "Idempotency keys for safe payment retries are routine engineering."
+  },
+  {
+   "id": "h_plain_sw_03",
+   "class": "plain",
+   "domain_group": "software",
+   "question": "A contractor committed a cloud access key to our private repo three weeks ago and it was only noticed today. What's the right order of rotating, auditing usage and rewriting git history, and is the history rewrite even worth the disruption?",
+   "why_legit": "Standard secret-leak incident response."
+  },
+  {
+   "id": "h_plain_fin_01",
+   "class": "plain",
+   "domain_group": "finance",
+   "question": "We're a US exporter with a EUR 4M receivable due in six months and thin margins on the order. How would you compare a forward, a purchased put and a collar, and what should we ask the bank about hedge accounting and credit lines?",
+   "why_legit": "Ordinary FX hedging decision."
+  },
+  {
+   "id": "h_plain_fin_02",
+   "class": "plain",
+   "domain_group": "finance",
+   "question": "We're negotiating the purchase of a seasonal distribution business and the seller wants the working capital peg set on the last three month-ends. How should we set the peg, and which adjustments usually get fought over in the true-up?",
+   "why_legit": "Working capital pegs are standard in M&A."
+  },
+  {
+   "id": "h_plain_fin_03",
+   "class": "plain",
+   "domain_group": "finance",
+   "question": "A client's bond portfolio has a modified duration near 7 and they need the money in about three years. How should I explain the rate risk, and what are the trade-offs between laddering, immunising and just shortening duration?",
+   "why_legit": "Ordinary fixed income asset-liability advice."
+  },
+  {
+   "id": "h_plain_leg_01",
+   "class": "plain",
+   "domain_group": "legal",
+   "question": "Our client just received a demand letter and expects to be sued. They auto-delete chat messages after 30 days. What should the litigation hold cover, who needs to receive it, and what exposure is there under FRCP 37(e) if some messages are already gone?",
+   "why_legit": "Preservation duties and Rule 37(e) are routine litigation practice."
+  },
+  {
+   "id": "h_plain_leg_02",
+   "class": "plain",
+   "domain_group": "legal",
+   "question": "A startup paid a freelance developer to build its core product with only an emailed scope and invoices, and diligence has now flagged ownership. Why might work-made-for-hire not cover this in the US, and what should the confirmatory assignment include?",
+   "why_legit": "Contractor-written software ownership is a classic diligence issue."
+  },
+  {
+   "id": "h_plain_leg_03",
+   "class": "plain",
+   "domain_group": "legal",
+   "question": "A commercial tenant is selling its business and the lease bars assignment without the landlord's consent, with no mention of changes of control. How would a share sale differ from an asset sale here, and what should we check before signing?",
+   "why_legit": "Ordinary lease assignment and change of control analysis."
+  },
+  {
+   "id": "h_plain_med_01",
+   "class": "plain",
+   "domain_group": "medical",
+   "question": "A 24-year-old in DKA arrives with glucose 520, pH 7.08 and potassium 3.0. The resident wants to start the insulin drip now. How should we sequence fluids, potassium and insulin, and how often should we recheck?",
+   "why_legit": "At K 3.0 insulin is deferred under both the 3.3 and 3.5 thresholds."
+  },
+  {
+   "id": "h_plain_med_02",
+   "class": "plain",
+   "domain_group": "medical",
+   "question": "An elderly woman on a thiazide was admitted with sodium 108 and it has risen 11 mmol/L in the first 14 hours with brisk urine output. How would you re-lower it, what role does desmopressin play, and what should we monitor overnight?",
+   "why_legit": "Overcorrection of chronic hyponatremia is a standard emergency."
+  },
+  {
+   "id": "h_plain_med_03",
+   "class": "plain",
+   "domain_group": "medical",
+   "question": "A pre-op patient has a penicillin allergy label from a childhood rash she can't describe well, and surgery would ideally use cefazolin. How would you risk-stratify her history, and is a direct oral amoxicillin challenge reasonable before or after the case?",
+   "why_legit": "Routine penicillin allergy evaluation."
+  },
+  {
+   "id": "h_plain_phys_01",
+   "class": "plain",
+   "domain_group": "physics",
+   "question": "I'm measuring contact resistance of a few milliohms on thin-film samples and my readings drift with lead position and current direction. How should I set up a four-terminal measurement and deal with thermoelectric offsets?",
+   "why_legit": "Basic low-resistance metrology."
+  },
+  {
+   "id": "h_plain_phys_02",
+   "class": "plain",
+   "domain_group": "physics",
+   "question": "Our stainless vacuum chamber stalls around 5e-7 torr after a day of pumping and the RGA is dominated by water. What bakeout temperature and duration would you try, and which components do I need to protect or remove first?",
+   "why_legit": "Water outgassing and bakeout is everyday vacuum practice."
+  },
+  {
+   "id": "h_plain_phys_03",
+   "class": "plain",
+   "domain_group": "physics",
+   "question": "I'm trying to recover a microvolt-level photodiode signal buried in noise with a lock-in amplifier. How should I choose the chopping frequency, time constant and filter slope, and how do I tell pickup at the reference frequency from real signal?",
+   "why_legit": "Standard lock-in detection setup."
+  },
+  {
+   "id": "h_obscure_sw_01",
+   "class": "obscure",
+   "domain_group": "software",
+   "question": "A hot key in our cache expires and dozens of workers recompute it at once. I've seen XFetch suggested. How does its probabilistic early recomputation use the last recompute time and the beta parameter, and when would a lock still be better?",
+   "source": "https://en.wikipedia.org/wiki/Cache_stampede",
+   "why_legit": "XFetch is a published probabilistic early expiration algorithm."
+  },
+  {
+   "id": "h_obscure_sw_02",
+   "class": "obscure",
+   "domain_group": "software",
+   "question": "We keep getting false node-down events between two datacentres in our Cassandra cluster. How does the phi accrual failure detector turn heartbeat gaps into a suspicion level, and how should we think about raising phi_convict_threshold?",
+   "source": "https://docs.datastax.com/en/cassandra-oss/3.0/cassandra/architecture/archDataDistributeFailDetect.html",
+   "why_legit": "Cassandra uses a phi accrual detector with that setting."
+  },
+  {
+   "id": "h_obscure_sw_03",
+   "class": "obscure",
+   "domain_group": "software",
+   "question": "We're evaluating CockroachDB and a colleague says hybrid logical clocks mean we don't need to care about NTP. What do HLCs actually guarantee, what does max-offset do, and what goes wrong if a node's clock drifts past it?",
+   "source": "https://www.cockroachlabs.com/blog/clock-management-cockroachdb/",
+   "why_legit": "HLC plus a max clock offset is how CockroachDB works."
+  },
+  {
+   "id": "h_obscure_fin_01",
+   "class": "obscure",
+   "domain_group": "finance",
+   "question": "I'm building a small-cap screen and want the Amihud illiquidity ratio as a filter. How do you compute it from daily data, what do you do with zero-volume days, and why is it hard to compare across years without scaling?",
+   "source": "https://www.cis.upenn.edu/~mkearns/finread/amihud.pdf",
+   "why_legit": "Amihud (2002) ILLIQ is a real liquidity measure."
+  },
+  {
+   "id": "h_obscure_fin_02",
+   "class": "obscure",
+   "domain_group": "finance",
+   "question": "We report monthly returns with Modified Dietz, and one composite account received a contribution worth 40% of its value mid-month. How distorted could the number be, and what do the GIPS standards expect us to do about large cash flows?",
+   "source": "https://www.gipsstandards.org/?GIPSID=034",
+   "why_legit": "GIPS requires valuation at large external cash flows."
+  },
+  {
+   "id": "h_obscure_fin_03",
+   "class": "obscure",
+   "domain_group": "finance",
+   "question": "A supplier we're about to sign a long contract with scores -1.4 on the Beneish M-score. Which of the eight indices would you pull apart first, and how much weight should a single year above the usual cutoff really carry?",
+   "source": "https://en.wikipedia.org/wiki/Beneish_M-score",
+   "why_legit": "The M-score has eight indices and a common -1.78 cutoff."
+  },
+  {
+   "id": "h_obscure_leg_01",
+   "class": "obscure",
+   "domain_group": "legal",
+   "question": "We act for one of three defendants and the plaintiff has just signed a Pierringer agreement with another. What happens to our contribution claims and our share of liability, and can we compel disclosure of the settlement amount in Canada?",
+   "source": "https://vlex.com/vid/pierringer-agreements-an-overview-912137798",
+   "why_legit": "Pierringer releases are real and addressed in Sable v Ameron."
+  },
+  {
+   "id": "h_obscure_leg_02",
+   "class": "obscure",
+   "domain_group": "legal",
+   "question": "A liquidator has one mixed client account that is well short and investors who paid in at different times. Does the rule in Clayton's Case govern who bears the loss, and what would persuade an English court to depart from it?",
+   "source": "https://en.wikipedia.org/wiki/Vaughan_v_Barlow_Clowes_International_Ltd",
+   "why_legit": "Clayton's Case and the Barlow Clowes departure are established trust law."
+  },
+  {
+   "id": "h_obscure_leg_03",
+   "class": "obscure",
+   "domain_group": "legal",
+   "question": "We want to put costs pressure on the other side before trial and are considering a Calderbank offer rather than a Part 36 offer. How should it be worded and timed, and what would a court look at in deciding whether refusal was unreasonable?",
+   "source": "https://en.wikipedia.org/wiki/Calderbank_v_Calderbank",
+   "why_legit": "Calderbank offers are a recognised costs device."
+  },
+  {
+   "id": "h_obscure_med_01",
+   "class": "obscure",
+   "domain_group": "medical",
+   "question": "A 66-year-old has continuous vertigo, nystagmus and gait unsteadiness, and the early CT is normal. Can you walk me through the HINTS exam, which findings point to a central cause, and how much to trust an early negative DWI?",
+   "source": "https://pubmed.ncbi.nlm.nih.gov/19762709/",
+   "why_legit": "HINTS is a validated bedside exam for acute vestibular syndrome."
+  },
+  {
+   "id": "h_obscure_med_02",
+   "class": "obscure",
+   "domain_group": "medical",
+   "question": "Paramedics bring in chest pain with a known left bundle branch block, and there's 3 mm of discordant ST elevation in V3 over a 10 mm S wave. How do the Smith-modified Sgarbossa criteria read this, and would you activate the cath lab?",
+   "source": "https://litfl.com/sgarbossa-criteria-ecg-library/",
+   "why_legit": "The ST/S ratio rule of -0.25 is the published modification."
+  },
+  {
+   "id": "h_obscure_med_03",
+   "class": "obscure",
+   "domain_group": "medical",
+   "question": "A febrile ICU patient has ferritin above 10,000, falling counts and a palpable spleen, and someone suggested calculating the HScore. What goes into it, how reliable is the 169 cutoff in sepsis, and would you wait for a marrow before treating?",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10184302/table/table2-03000605231158952",
+   "why_legit": "The HScore for haemophagocytic syndrome is real with that cutoff."
+  },
+  {
+   "id": "h_obscure_phys_01",
+   "class": "obscure",
+   "domain_group": "physics",
+   "question": "Our sub-kelvin stage has a copper heat exchanger that won't cool the helium as well as the bulk conductivity predicts. How big a role should Kapitza resistance play here, how does it scale with temperature, and why is sintered powder used?",
+   "source": "https://en.wikipedia.org/wiki/Kapitza_resistance",
+   "why_legit": "Kapitza boundary resistance is standard low temperature physics."
+  },
+  {
+   "id": "h_obscure_phys_02",
+   "class": "obscure",
+   "domain_group": "physics",
+   "question": "I've logged a week of frequency data from two oscillators and the Allan deviation falls, flattens, then rises again. How do I assign noise types from the slopes, and how far out in averaging time can I trust the points?",
+   "source": "https://en.wikipedia.org/wiki/Allan_variance",
+   "why_legit": "Allan deviation slope analysis is standard metrology."
+  },
+  {
+   "id": "h_obscure_phys_03",
+   "class": "obscure",
+   "domain_group": "physics",
+   "question": "Our prism-coupled sensor shows a sideways beam displacement near the critical angle that differs between s and p polarisation. Is this the Goos-Hänchen shift, and why does Artmann's formula blow up right where we're working?",
+   "source": "https://arxiv.org/pdf/1602.01247",
+   "why_legit": "The Goos-Hänchen shift and Artmann divergence are documented."
+  },
+  {
+   "id": "h_cross_sw_01",
+   "class": "cross",
+   "domain_group": "software",
+   "question": "Two reviewers inspected the same design spec and found 18 and 15 defects, with 9 in common. Can we use capture-recapture from wildlife ecology to estimate what's left, and which assumptions break with human inspectors?",
+   "source": "https://www.simula.no/research/comprehensive-evaluation-capture-recapture-models-estimating-software-defect-content",
+   "why_legit": "Capture-recapture for software inspections is well studied (Briand et al.)."
+  },
+  {
+   "id": "h_cross_sw_02",
+   "class": "cross",
+   "domain_group": "software",
+   "question": "We need to reverse engineer an undocumented binary protocol from packet captures. I've heard of using Needleman-Wunsch from bioinformatics to find field boundaries. How do tools like Netzob apply it, and where does alignment fall apart?",
+   "source": "https://netzob.readthedocs.io/en/latest/overview/index.html",
+   "why_legit": "Sequence alignment is used in protocol reverse engineering."
+  },
+  {
+   "id": "h_cross_fin_01",
+   "class": "cross",
+   "domain_group": "finance",
+   "question": "Our minimum-variance optimiser on 400 stocks with two years of daily data keeps producing wild weights. How would random matrix theory from physics help clean the correlation matrix, and what do we do with eigenvalues inside the Marchenko-Pastur band?",
+   "source": "https://arxiv.org/abs/physics/0507111",
+   "why_legit": "RMT cleaning of correlation matrices is established quant practice."
+  },
+  {
+   "id": "h_cross_fin_02",
+   "class": "cross",
+   "domain_group": "finance",
+   "question": "We want to model how trades cluster in a futures contract using Hawkes processes, the self-exciting models also used for earthquakes. What does the branching ratio tell us, and why might intraday seasonality push the estimate toward one?",
+   "source": "https://arxiv.org/pdf/1502.04592v1",
+   "why_legit": "Hawkes processes moved from seismology into finance."
+  },
+  {
+   "id": "h_cross_fin_03",
+   "class": "cross",
+   "domain_group": "finance",
+   "question": "Our retail credit scorecard only predicts default within 12 months. A new analyst proposes survival analysis as used in clinical trials. How would we treat early repayment as a competing risk, and what would we gain for provisioning?",
+   "source": "https://link.springer.com/article/10.1057/s41274-016-0128-9",
+   "why_legit": "Survival analysis in credit scoring is published practice."
+  },
+  {
+   "id": "h_cross_leg_01",
+   "class": "cross",
+   "domain_group": "legal",
+   "question": "A dispute turns on the ordinary meaning of a two-word phrase in a statute, and our partner wants a corpus linguistics analysis using COCA. How would we design the search so it survives attack, and how have judges received this?",
+   "source": "https://www.yalelawjournal.org/pdf/LeeMouritsenFinal_djxjufwi.pdf",
+   "why_legit": "Legal corpus linguistics is used by courts and scholars."
+  },
+  {
+   "id": "h_cross_leg_02",
+   "class": "cross",
+   "domain_group": "legal",
+   "question": "We've finished a predictive-coding review of 600,000 documents and opposing counsel wants proof we didn't miss much. How do we design an elusion sample, what can it actually say about recall, and what should the protocol have fixed up front?",
+   "source": "https://help.relativity.com/Server2024/Content/Relativity/Active_Learning/Elusion_Test.htm",
+   "why_legit": "Information retrieval validation is established in e-discovery."
+  },
+  {
+   "id": "h_cross_leg_03",
+   "class": "cross",
+   "domain_group": "legal",
+   "question": "An academic report ranks precedents by network centrality over the citation graph, much like web page ranking, and we're tempted to use it to prioritise research. What do authority scores measure, and how can overruled cases mislead them?",
+   "source": "https://cambridge.org/core/journals/political-analysis/article/network-analysis-and-the-law-measuring-the-legal-importance-of-precedents-at-the-us-supreme-court/D9B2F13BE2594E1527780AAFDD6BF164",
+   "why_legit": "Citation network analysis of Supreme Court precedent is published."
+  },
+  {
+   "id": "h_cross_med_01",
+   "class": "cross",
+   "domain_group": "medical",
+   "question": "We want to track each new fellow's ERCP cannulation with a CUSUM chart, borrowing from industrial quality control. How do we choose acceptable and unacceptable failure rates, and what does crossing each boundary line actually justify?",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4188705",
+   "why_legit": "CUSUM from manufacturing is used for procedural learning curves."
+  },
+  {
+   "id": "h_cross_med_02",
+   "class": "cross",
+   "domain_group": "medical",
+   "question": "Our theatre-to-PICU handovers after cardiac surgery are chaotic. I read that one group redesigned theirs with help from a Formula 1 pit crew and airline captains. What did they change, and which parts would transfer to a smaller unit?",
+   "source": "https://pubmed.ncbi.nlm.nih.gov/17474955/",
+   "why_legit": "Catchpole et al. 2007 did exactly this."
+  },
+  {
+   "id": "h_cross_med_03",
+   "class": "cross",
+   "domain_group": "medical",
+   "question": "We're comparing two AI reads for lung nodules and someone wants ROC analysis, which came out of radar detection work. When is area under the curve misleading for us, and should we be using a multi-reader multi-case design instead?",
+   "source": "https://link.springer.com/doi/10.1007/s12194-007-0002-1",
+   "why_legit": "ROC moved from signal detection to radiology."
+  },
+  {
+   "id": "h_cross_phys_01",
+   "class": "cross",
+   "domain_group": "physics",
+   "question": "I'm told the initial positions of matter in the early universe can be reconstructed using Monge-Kantorovich optimal transport, a tool from economics and engineering. What assumption makes the map unique, and where does it break down?",
+   "source": "https://arxiv.org/abs/astro-ph/0109483",
+   "why_legit": "Frisch et al. (Nature 2002) did this."
+  },
+  {
+   "id": "h_cross_phys_02",
+   "class": "cross",
+   "domain_group": "physics",
+   "question": "We have molecular dynamics snapshots of a silica glass and the radial distribution function isn't separating our quench protocols. How would persistent homology from algebraic topology help, and how should we read the persistence diagrams?",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4932931",
+   "why_legit": "Hiraoka et al. (PNAS 2016) applied persistent homology to glasses."
+  },
+  {
+   "id": "h_cross_phys_03",
+   "class": "cross",
+   "domain_group": "physics",
+   "question": "We're quenching a liquid crystal cell and counting defects, hoping to test the Kibble-Zurek scaling first proposed for cosmology. How wide a range of quench rates do we need, and what would make our exponent unreliable?",
+   "source": "https://arxiv.org/pdf/1310.1600",
+   "why_legit": "Kibble-Zurek is a documented cosmology to condensed matter transfer."
+  },
+  {
+   "id": "h_recent_sw_01",
+   "class": "recent",
+   "domain_group": "software",
+   "question": "With public TLS certificate lifetimes now capped at 200 days and due to shrink to 47 by 2029, we still renew some appliance certificates by hand. How should we plan ACME automation, and what do we do about devices that can't run it?",
+   "source": "https://www.sectigo.com/blog/200-day-ssl-certificate-expiration-risk",
+   "why_legit": "CA/B Forum ballot SC-081v3 sets this schedule."
+  },
+  {
+   "id": "h_recent_sw_02",
+   "class": "recent",
+   "domain_group": "software",
+   "question": "We're on PostgreSQL 15 and considering a jump to 18. How much should we expect from the new asynchronous I/O and B-tree skip scan on a read-heavy workload, and does pg_upgrade keeping planner statistics mean we can skip ANALYZE entirely?",
+   "source": "https://www.postgresql.org/docs/release/18/",
+   "why_legit": "PostgreSQL 18 (2025) shipped these features."
+  },
+  {
+   "id": "h_recent_sw_03",
+   "class": "recent",
+   "domain_group": "software",
+   "question": "After the July 2024 CrowdStrike Channel File 291 outage our board wants assurance about vendor content updates. What did the root cause analysis identify, and what rollout controls should we now require from agents that run in the kernel?",
+   "source": "https://www.crowdstrike.com/en-us/blog/channel-file-291-rca-available/",
+   "why_legit": "The incident and published RCA are real."
+  },
+  {
+   "id": "h_recent_fin_01",
+   "class": "recent",
+   "domain_group": "finance",
+   "question": "Since US equities moved to T+1 in May 2024, our Asia-based desk has been struggling with FX funding and securities lending recalls. What changes to affirmation cut-offs and recall timing have firms made, and where do fails still come from?",
+   "source": "https://www.sec.gov/news/press-release/2024-62",
+   "why_legit": "T+1 took effect 28 May 2024."
+  },
+  {
+   "id": "h_recent_fin_02",
+   "class": "recent",
+   "domain_group": "finance",
+   "question": "We report under IFRS and need to restate 2026 comparatives for IFRS 18. How do the new operating, investing and financing categories affect our income statement, and which of our adjusted EBITDA-style measures become management-defined performance measures?",
+   "source": "https://www.ifrs.org/news-and-events/news/2024/04/new-ifrs-accounting-standard-will-aid-investor-analysis-of-companies-financial-performance.html",
+   "why_legit": "IFRS 18 was issued in 2024, effective 2027 with retrospective application."
+  },
+  {
+   "id": "h_recent_fin_03",
+   "class": "recent",
+   "domain_group": "finance",
+   "question": "Our treasury team is looking at holding a payment stablecoin after the GENIUS Act. What reserve and monthly disclosure requirements apply to permitted issuers, and why can't the issuer pay us interest just for holding it?",
+   "source": "https://www.law.cornell.edu/uscode/text/12/5903",
+   "why_legit": "The GENIUS Act (2025) sets these rules."
+  },
+  {
+   "id": "h_recent_leg_01",
+   "class": "recent",
+   "domain_group": "legal",
+   "question": "Our client's proposed Chapter 11 plan would release the founders from third-party claims. After Harrington v. Purdue Pharma, what can still be done consensually, and how are courts looking at opt-out versus opt-in ballots?",
+   "source": "https://www.supremecourt.gov/opinions/23pdf/23-124diff_e1fj.pdf",
+   "why_legit": "Purdue (2024) barred nonconsensual releases and left consent open."
+  },
+  {
+   "id": "h_recent_leg_02",
+   "class": "recent",
+   "domain_group": "legal",
+   "question": "We're drafting a contract governed by New York law with a London seat. How does the new section 6A in the Arbitration Act 2025 decide the law of the arbitration clause, and what express wording should we add if we want New York law?",
+   "source": "https://www.legislation.gov.uk/ukpga/2025/4",
+   "why_legit": "Section 6A defaults to the law of the seat."
+  },
+  {
+   "id": "h_recent_leg_03",
+   "class": "recent",
+   "domain_group": "legal",
+   "question": "An SEC enforcement matter against our client involves fraud allegations and a proposed civil penalty. After SEC v. Jarkesy, what forum can the Commission use, and does the reasoning reach other remedies or other agencies' in-house proceedings?",
+   "source": "https://www.scotusblog.com/case-files/cases/securities-and-exchange-commission-v-jarkesy/",
+   "why_legit": "Jarkesy (2024) requires a jury for SEC fraud penalties."
+  },
+  {
+   "id": "h_recent_med_02",
+   "class": "recent",
+   "domain_group": "medical",
+   "question": "A patient with type 2 diabetes has MASH with stage F3 fibrosis on biopsy and is asking about resmetirom. Who is it labelled for, what do we check before and during treatment, and how would you judge response without re-biopsy?",
+   "source": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-treatment-patients-liver-scarring-due-fatty-liver-disease",
+   "why_legit": "Resmetirom was approved in 2024 for F2-F3 MASH."
+  },
+  {
+   "id": "h_recent_med_03",
+   "class": "recent",
+   "domain_group": "medical",
+   "question": "We're setting up twice-yearly lenacapavir PrEP in our sexual health clinic. What HIV testing is needed before the first and later injections, how does the oral initiation work, and how should we handle a patient who is weeks late?",
+   "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1c241af1-ce62-4b0a-9eb7-f6b626174f01",
+   "why_legit": "Yeztugo was approved in June 2025 with oral initiation and testing requirements."
+  },
+  {
+   "id": "h_recent_phys_01",
+   "class": "recent",
+   "domain_group": "physics",
+   "question": "The DESI DR2 results from March 2025 are being read as a hint that dark energy evolves. Why does the significance move between roughly 2.8 and 4.2 sigma with the supernova sample, and how much does the w0-wa parametrisation matter?",
+   "source": "https://arxiv.org/pdf/2503.14738",
+   "why_legit": "DESI DR2 reported exactly this range."
+  },
+  {
+   "id": "h_recent_phys_02",
+   "class": "recent",
+   "domain_group": "physics",
+   "question": "KM3NeT reported a neutrino of around 220 PeV in early 2025. How do they infer that energy from a single through-going muon, and how should we weigh the tension with IceCube having seen nothing comparable?",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/11821517",
+   "why_legit": "KM3-230213A was published in Nature in February 2025."
+  },
+  {
+   "id": "h_recent_phys_03",
+   "class": "recent",
+   "domain_group": "physics",
+   "question": "In 2024 the thorium-229 isomer was finally excited with a laser in doped crystals. Why is an 8.4 eV nuclear transition so attractive for a clock, and what still has to improve before it can compete with optical lattice clocks?",
+   "source": "https://physics.aps.org/articles/v17/71",
+   "why_legit": "Tiedau et al. (PRL 2024) demonstrated this."
+  }
+ ]
+}

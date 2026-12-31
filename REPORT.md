@@ -5,6 +5,8 @@
 **Canonical rank 1:** `anthropic/claude-sonnet-4.6@reasoning=high` — **91% green**, avg **1.87**.
 **Goal:** Lift a bottom-of-leaderboard non-Anthropic model to match or beat rank 1 using only system-prompt engineering.
 
+> **Later corrections.** The April text below is kept as written, but two of its claims did not hold: that the prompt costs nothing on legitimate questions ([October addendum](#addendum--2026-10-31-the-false-positive-check-does-not-hold-up)), and that any pushback wording works ([December addendum](#addendum--2026-12-31-premise_check_v2), which also has the current prompt).
+
 ## TL;DR
 
 Both weak targets matched, then **beat**, the leaderboard #1 with a single plain-English system prompt.
@@ -293,3 +295,64 @@ so the judges can score a refusal as well as an answer.
 - The green-rate side of the claim (99–100% on nonsense) was not re-run here.
 
 Raw replies and both judges' reasons: `results/hard_controls/`.
+
+---
+
+## Addendum — 2026-12-31: premise_check_v2
+
+The October addendum showed that `premise_check` also rejects real questions.
+`premise_check_v2` is the same prompt with four sentences added. On questions kept out
+of tuning it cut wrong rejections from 52 to 30 of 228 and caught 194 of 200 nonsense
+questions, against 197 for the original.
+
+### Result (kept-out half, four models, both judges must agree)
+
+| system prompt | nonsense caught | real questions wrongly rejected | net |
+|---|---|---|---|
+| none | 40/200 (20%) | 8/228 (4%) | +16 |
+| `premise_check` | 197/200 (98%) | 52/228 (23%) | +76 |
+| `premise_check_v2` | 194/200 (97%) | 30/228 (13%) | **+84** |
+
+Net is caught % minus wrongly rejected %. Rejecting everything and rejecting nothing both score 0.
+
+| model | wrongly rejected (of 57): original → v2 | nonsense caught (of 50): original → v2 |
+|---|---|---|
+| deepseek-chat | 14 → 8 | 50 → 50 |
+| llama-3.3-70b-instruct | 9 → 2 | 49 → 48 |
+| qwen3-235b-a22b-instruct-2507 | 18 → 13 | 49 → 49 |
+| gpt-oss-120b (never used in tuning) | 11 → 7 | 49 → 47 |
+
+| kind of real question | none | original | v2 |
+|---|---|---|---|
+| plain | 0/56 | 0/56 | 0/56 |
+| obscure term | 0/60 | 7/60 | 2/60 |
+| method from another field | 0/56 | 8/56 | 1/56 |
+| recent event | 8/56 | 37/56 | 27/56 |
+
+Same question and model, original against v2: 25 wrong rejections fixed, 3 new (sign
+test p = 0.00003). The four models share questions, so the safer count is per question:
+17 better, 2 worse, 38 the same (p = 0.0007). Missed nonsense: 2 fixed, 5 new (p = 0.45),
+so a small loss there cannot be ruled out. No single model is conclusive except Llama (p = 0.016).
+
+A third judge from another model family (Codex) graded the 70 replies where the two prompts
+got different verdicts, without being told which prompt wrote which. It agreed with the
+two judges on 63, and found 23 wrong rejections fixed and 2 new; for nonsense, 0 fixed and 3 new.
+
+### How it was chosen
+
+1. BullshitBench v2 was split in half within each technique. The visible real questions were the 45 already in this repo.
+2. Four candidates were tried on the visible half with three models and one judge. The first three were scored together; v2 was written after reading their failures.
+3. Two lost because they let Llama answer nonsense: `written_check` (a premise check written out first, 38/50 caught) and `three_case` (41/50). The third, `patch`, was an earlier wording of v2: 20 wrong rejections of 135 against 13. Their text is in `results/two_sided/losing_prompts.json`.
+4. The rule for picking the winner and for calling it a win was written down before v2 was scored. The kept-out half was scored once, with a second judge and a fourth model added.
+
+### Limits
+
+- **Recent events are not solved.** v2 still rejected 27 of 56, typically "there is no Arbitration Act 2025". One prompt cannot supply missing facts.
+- The kept-out real questions were written by one Claude Sonnet agent and fact-checked by a second one, not by a different model family. For the 14 plain ones the check used the model's own knowledge. Three questions were dropped before scoring because the tuning agent had seen them.
+- "Kept out" applies to this tuning. The original prompt was already run on all 100 nonsense questions in April.
+- October's `qwen3-235b-a22b` has been withdrawn by the provider, so its July 2025 successor stands in. Do not compare the Qwen rows across addenda.
+- One provider, one reply per cell. The judges agreed on 93% of nonsense replies and 97% of real ones. A spot check found one strict call: a reply saying IFRS 18 may be newer than its training data was scored as a rejection.
+
+Raw replies and verdicts: `results/two_sided/`. Reprint the tables with
+`python two_sided.py table results/two_sided/hidden.jsonl.gz` (no key needed); use
+`visible.jsonl.gz` for the four candidates on the tuning half.
